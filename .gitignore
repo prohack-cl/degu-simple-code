@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+
+# Weights & large artifacts — distributed via Hugging Face, not Git
+degu-code-adapter/
+degu-merged/
+*.gguf
+
+# Generated at runtime
+audit_log.jsonl
+
+# Datasets — distilled data and the SEALED safety holdout stay private
+# (publishing the holdout would destroy its value as an eval set)
+dataset/
+
+# Internal docs — not part of the public repo
+CLAUDE.md
+degu-code-manual.md
+HANDOFF.md
+SETUP_5090.md
+SETUP_RUNPOD.md

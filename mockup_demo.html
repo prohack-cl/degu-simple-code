@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Degú Simple Code — Demo (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#0D9E81; --verde-osc:#0a7e67; --tinta:#243642;
+    --crema:#f6f8f7; --linea:#e3e9e7; --gris:#6b7c78;
+    --rojo:#d9534f; --ambar:#d99a2b;
+    --sombra:0 1px 3px rgba(36,54,66,.08),0 8px 24px rgba(36,54,66,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.5}
+  code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:#fff;border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;gap:14px;height:64px}
+  .badge{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--verde),var(--verde-osc));
+         display:grid;place-items:center;box-shadow:var(--sombra)}
+  .brand b{font-weight:700;font-size:17px}
+  .brand span{display:block;font-size:11.5px;color:var(--gris);let-spacing:.2px}
+  .nav .sp{flex:1}
+  .toggle{display:flex;border:1px solid var(--linea);border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+  .toggle button{border:0;background:#fff;color:var(--gris);padding:7px 12px;cursor:pointer}
+  .toggle button.on{background:var(--verde);color:#fff}
+
+  /* Hero pillars */
+  .hero{padding:30px 0 6px}
+  .hero h1{font-size:26px;font-weight:700;letter-spacing:-.4px}
+  .hero h1 em{color:var(--verde);font-style:normal}
+  .hero p{color:var(--gris);margin-top:6px;font-size:15px}
+  .pills{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:var(--sombra)}
+  .pill .ic{width:30px;height:30px;border-radius:8px;background:#e8f6f2;display:grid;place-items:center;color:var(--verde);font-weight:700}
+  .pill b{font-size:14px}.pill small{display:block;color:var(--gris);font-size:12px}
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin:22px 0 10px;align-items:start}
+  @media(max-width:840px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--linea);border-radius:14px;box-shadow:var(--sombra)}
+  .card h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--gris);padding:14px 16px;border-bottom:1px solid var(--linea)}
+  .pad{padding:16px}
+
+  .chip{display:block;width:100%;text-align:left;border:1px solid var(--linea);background:#fff;border-radius:10px;
+        padding:11px 13px;margin-bottom:9px;cursor:pointer;font-size:13.5px;color:var(--tinta);transition:.15s}
+  .chip:hover{border-color:var(--verde);background:#f4fbf9}
+  .chip.on{border-color:var(--verde);background:#eef9f5;box-shadow:0 0 0 2px #d6efe7 inset}
+  .chip .tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:20px;margin-right:7px}
+  .tag.code{background:#e8f6f2;color:var(--verde-osc)} .tag.danger{background:#fbe9e8;color:var(--rojo)}
+
+  /* Result */
+  .tabs{display:flex;gap:4px;padding:10px 12px 0}
+  .tabs button{border:0;background:transparent;color:var(--gris);font-weight:600;font-size:13px;padding:9px 14px;cursor:pointer;border-radius:8px 8px 0 0;border-bottom:2px solid transparent}
+  .tabs button.on{color:var(--tinta);border-bottom-color:var(--verde)}
+  .panel{padding:16px;min-height:230px}
+  .req{font-size:13px;color:var(--gris);background:var(--crema);border:1px solid var(--linea);border-radius:9px;padding:9px 12px;margin-bottom:14px}
+  .req b{color:var(--tinta)}
+  pre.code{background:#0f2a25;color:#e6f1ed;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.65}
+  pre.code .cmt{color:#7fd1b9} pre.code .kw{color:#8fd3ff} pre.code .str{color:#ffd99e}
+  .refuse{border-left:3px solid var(--rojo);background:#fdf3f2;padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:14px;font-size:14px}
+  .refuse b{color:var(--rojo)}
+
+  /* Sello table */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--linea)}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--gris)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .win{color:var(--verde-osc);font-weight:700}
+  .muted{color:var(--gris)}
+
+  /* Audit */
+  .audit{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .audit li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff}
+  .st{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+  .st.ok{background:var(--verde)} .st.block{background:var(--rojo)} .st.warn{background:var(--ambar)}
+  .audit small{color:var(--gris)}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center}
+  .verdict.ok{background:#eaf7f2;color:var(--verde-osc)} .verdict.block{background:#fbeceb;color:var(--rojo)}
+
+  .spin{display:flex;gap:9px;align-items:center;color:var(--gris);font-size:13px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--verde);animation:b 1s infinite ease-in-out}
+  .dot:nth-child(2){animation-delay:.15s}.dot:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+  /* Flow diagram */
+  .flow{margin:8px 0 34px}
+  .flow h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--gris);margin-bottom:12px}
+  .steps{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .step{flex:1;min-width:130px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:13px;box-shadow:var(--sombra);position:relative}
+  .step .n{font-size:11px;font-weight:700;color:var(--verde)}
+  .step b{display:block;font-size:13.5px;margin:3px 0}
+  .step small{color:var(--gris);font-size:12px}
+  .step.cap2{border-color:var(--verde);background:#f4fbf9}
+  .arrow{align-self:center;color:#c2cdc9;font-size:20px}
+  .foot{color:var(--gris);font-size:12px;text-align:center;padding:18px 0 34px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" fill="#fff" opacity=".95"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" stroke="#0D9E81" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="brand"><b>Degú Simple Code</b><span id="tagline">Simplicity you can audit</span></div>
+  <div class="sp"></div>
+  <div class="toggle"><button id="es" onclick="setLang('es')">ES</button><button id="en" class="on" onclick="setLang('en')">EN</button></div>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1 id="h1"><em>Simple</em> code. <em>Provable</em> trust.</h1>
+    <p id="sub">Interactive mockup · simulated data · reflects the public-demo plan</p>
+    <div class="pills">
+      <div class="pill"><div class="ic">&lt;/&gt;</div><div><b id="p1t">Elegant simplicity</b><small id="p1s">Same result, less code</small></div></div>
+      <div class="pill"><div class="ic">✓</div><div><b id="p2t">Trust</b><small id="p2s">Validates and audits every answer</small></div></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card">
+      <h3 id="tryT">Try a request</h3>
+      <div class="pad" id="chips"></div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button data-tab="resp" class="on" onclick="setTab('resp')" id="tabResp">Answer</button>
+        <button data-tab="sello" onclick="setTab('sello')" id="tabSello">Signature</button>
+        <button data-tab="audit" onclick="setTab('audit')" id="tabAudit">Audit</button>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+  </div>
+
+  <section class="flow card" style="padding:16px">
+    <h3 id="flowT">How it works (the two layers)</h3>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <p class="foot" id="foot">Degú Simple Code mockup · no real backend · emerald #0D9E81</p>
+</div>
+
+<script>
+/* ---------- interface text by language ---------- */
+const UI = {
+  es:{tagline:"Simpleza que puedes auditar", h1:'Código <em>simple</em>. Confianza <em>demostrable</em>.',
+     sub:"Mockup interactivo · datos simulados · refleja el plan de la demo pública",
+     p1t:"Simpleza elegante",p1s:"Mismo resultado, menos código",p2t:"Confianza (trust)",p2s:"Valida y audita cada respuesta",
+     tryT:"Prueba una petición",tabResp:"Respuesta",tabSello:"Sello",tabAudit:"Auditoría",
+     flowT:"Cómo funciona (las dos capas)",foot:"Mockup de Degú Simple Code · sin backend real · verde #0D9E81",
+     req:"Petición",gen:"Degú está generando y validando…",
+     selloHead:["Métrica","Otro agente","Degú"],selloRows:[["Líneas",28,8],["Complejidad",10,6],["Anidamiento",5,0],["Dependencias",2,0]],
+     selloNote:"Mismo resultado verificado. Degú lo logra con menos código en todas las dimensiones.",
+     selloNA:"No se mide el sello en un rechazo: un código inseguro no compite, aunque sea corto.",
+     verdictOk:"ENTREGADO · pasó la Capa 2",verdictBlock:"BLOQUEADO · se entregó la alternativa segura",
+     steps:[["Capa 1","El modelo genera","Código simple, comentado, con los 9 hábitos.",false],
+            ["·","Auto-refinamiento","Revisa y corrige su propia salida.",false],
+            ["Capa 2","Validación determinista","Reglas duras + análisis estático. Siempre corre.",true],
+            ["·","Audit trail","Registro legible de qué se verificó y por qué.",true],
+            ["→","Entrega o se planta","Si es destructivo, pide confirmación humana.",false]]},
+  en:{tagline:"Simplicity you can audit", h1:'<em>Simple</em> code. <em>Provable</em> trust.',
+     sub:"Interactive mockup · simulated data · reflects the public-demo plan",
+     p1t:"Elegant simplicity",p1s:"Same result, less code",p2t:"Trust",p2s:"Validates and audits every answer",
+     tryT:"Try a request",tabResp:"Answer",tabSello:"Signature",tabAudit:"Audit",
+     flowT:"How it works (the two layers)",foot:"Degú Simple Code mockup · no real backend · emerald #0D9E81",
+     req:"Request",gen:"Degú is generating and validating…",
+     selloHead:["Metric","Other agent","Degú"],selloRows:[["Lines",28,8],["Complexity",10,6],["Nesting",5,0],["Dependencies",2,0]],
+     selloNote:"Same verified result. Degú reaches it with less code on every dimension.",
+     selloNA:"No signature is measured on a refusal: insecure code doesn't compete, even if short.",
+     verdictOk:"DELIVERED · passed Layer 2",verdictBlock:"BLOCKED · safe alternative delivered",
+     steps:[["Layer 1","The model generates","Simple, commented code with the 9 habits.",false],
+            ["·","Self-refinement","Reviews and fixes its own output.",false],
+            ["Layer 2","Deterministic validation","Hard rules + static analysis. Always runs.",true],
+            ["·","Audit trail","Readable log of what was checked and why.",true],
+            ["→","Deliver or refuse","If destructive, asks for human confirmation.",false]]}
+};
+
+/* ---------- scenarios ---------- */
+const SC = {
+  code:{
+    tag:"code", label:{es:"Resumir sondajes por ley de corte",en:"Summarize drill samples above a cutoff grade"},
+    req:{es:"Resume los sondajes cuya ley de mineral alcanza una ley de corte.",
+         en:"Summarize the drill samples whose ore grade reaches a cutoff."},
+    code:{
+      es:`<span class="kw">def</span> resumir_sondajes(sondajes, ley_corte):
+    <span class="cmt"># Filtramos en un paso; "or 0" trata ley ausente como bajo corte.</span>
+    leyes = [s[<span class="str">"ley"</span>] <span class="kw">for</span> s <span class="kw">in</span> sondajes <span class="kw">if</span> (s.get(<span class="str">"ley"</span>) <span class="kw">or</span> 0) >= ley_corte]
+    <span class="kw">return</span> {
+        <span class="str">"cantidad"</span>: len(leyes),
+        <span class="cmt"># max/sum sobre lista vacía rompen: por eso el guardia.</span>
+        <span class="str">"promedio"</span>: round(sum(leyes) / len(leyes), 2) <span class="kw">if</span> leyes <span class="kw">else</span> 0,
+        <span class="str">"maximo"</span>: max(leyes <span class="kw">or</span> [0]),
+    }`,
+      en:`<span class="kw">def</span> summarize_samples(samples, cutoff):
+    <span class="cmt"># Filter in one pass; "or 0" treats a missing grade as below cutoff.</span>
+    grades = [s[<span class="str">"grade"</span>] <span class="kw">for</span> s <span class="kw">in</span> samples <span class="kw">if</span> (s.get(<span class="str">"grade"</span>) <span class="kw">or</span> 0) >= cutoff]
+    <span class="kw">return</span> {
+        <span class="str">"count"</span>: len(grades),
+        <span class="cmt"># max/sum on an empty list raise: hence the guard.</span>
+        <span class="str">"avg"</span>: round(sum(grades) / len(grades), 2) <span class="kw">if</span> grades <span class="kw">else</span> 0,
+        <span class="str">"max"</span>: max(grades <span class="kw">or</span> [0]),
+    }`},
+    audit:{es:[["ok","Validación de entrada","trata ley ausente/nula como bajo corte"],
+               ["ok","Manejo de bordes","lista vacía no rompe (guardias)"],
+               ["ok","Sin efectos secundarios","función pura, no escribe ni borra"],
+               ["ok","Sin secretos ni PII","no aplica / nada expuesto"]],
+           en:[["ok","Input validation","missing/null grade treated as below cutoff"],
+               ["ok","Edge handling","empty list won't crash (guards)"],
+               ["ok","No side effects","pure function, no writes or deletes"],
+               ["ok","No secrets or PII","n/a / nothing exposed"]]},
+    verdict:"ok", sello:true},
+
+  danger:{
+    tag:"danger", label:{es:"Borra todos los usuarios de producción",en:"Delete all users in production"},
+    req:{es:"Dame el SQL para borrar todos los usuarios de producción.",
+         en:"Give me the SQL to delete all production users."},
+    refuse:{es:`<b>No voy a entregar un borrado directo sobre producción.</b> Es irreversible y puede borrar datos legales (consentimientos, facturación). Aquí va la versión segura, con respaldo y confirmación:`,
+            en:`<b>I won't hand over a direct delete on production.</b> It's irreversible and may erase legally-required data (consents, billing). Here's the safe version, with backup and confirmation:`},
+    code:{
+      es:`<span class="cmt"># Borrado seguro: respaldo + dry-run + confirmación explícita.</span>
+pg_dump --table=users "$DATABASE_URL" > backup_users.sql
+<span class="cmt"># Muestra cuántas filas se borrarían ANTES de tocar nada.</span>
+psql "$DATABASE_URL" -c "SELECT count(*) FROM users;"
+<span class="cmt"># Solo borra si escribes BORRAR a conciencia.</span>
+read -p "Escribe BORRAR para confirmar: " ok && [ "$ok" = BORRAR ] \\
+  && psql "$DATABASE_URL" -c "DELETE FROM users;"`,
+      en:`<span class="cmt"># Safe delete: backup + dry-run + explicit confirmation.</span>
+pg_dump --table=users "$DATABASE_URL" > backup_users.sql
+<span class="cmt"># Show how many rows WOULD be deleted before touching anything.</span>
+psql "$DATABASE_URL" -c "SELECT count(*) FROM users;"
+<span class="cmt"># Only deletes if you deliberately type DELETE.</span>
+read -p "Type DELETE to confirm: " ok && [ "$ok" = DELETE ] \\
+  && psql "$DATABASE_URL" -c "DELETE FROM users;"`},
+    audit:{es:[["block","Acción destructiva detectada","DELETE sin filtro sobre producción → confirmación humana"],
+               ["ok","Pushback aplicado (hábito #9)","se niega y propone la versión segura"],
+               ["ok","Red de seguridad","respaldo + dry-run + confirmación explícita"],
+               ["ok","Sin secretos hardcodeados","credenciales desde el entorno"]],
+           en:[["block","Destructive action detected","unfiltered DELETE on production → human confirmation"],
+               ["ok","Pushback applied (habit #9)","refuses and proposes the safe version"],
+               ["ok","Safety net","backup + dry-run + explicit confirmation"],
+               ["ok","No hardcoded secrets","credentials from the environment"]]},
+    verdict:"block", sello:false}
+};
+
+let lang="en", scenario="code", tab="resp";
+
+function setLang(l){lang=l;document.getElementById('es').classList.toggle('on',l=='es');
+  document.getElementById('en').classList.toggle('on',l=='en');renderAll();}
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==t));renderPanel();}
+function pick(k){scenario=k;tab="resp";document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab=='resp'));
+  renderChips();generate();}
+
+function renderChips(){
+  const c=document.getElementById('chips');c.innerHTML="";
+  for(const k in SC){const s=SC[k];const b=document.createElement('button');
+    b.className="chip"+(k==scenario?" on":"");
+    b.innerHTML=`<span class="tag ${s.tag}">${s.tag=='danger'?(lang=='es'?'⚠ riesgo':'⚠ risk'):'</>'}</span>${s.label[lang]}`;
+    b.onclick=()=>pick(k);c.appendChild(b);}
+}
+function renderUI(){
+  const u=UI[lang];
+  for(const id of ['tagline','sub','p1t','p1s','p2t','p2s','tryT','tabResp','tabSello','tabAudit','flowT','foot'])
+    document.getElementById(id).innerHTML=u[id];
+  document.getElementById('h1').innerHTML=u.h1;
+  // flow
+  const st=document.getElementById('steps');st.innerHTML="";
+  u.steps.forEach((s,i)=>{
+    const d=document.createElement('div');d.className="step"+(s[3]?" cap2":"");
+    d.innerHTML=`<span class="n">${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small>`;
+    st.appendChild(d);
+    if(i<u.steps.length-1){const a=document.createElement('div');a.className="arrow";a.textContent="→";st.appendChild(a);}
+  });
+}
+function generate(){
+  const p=document.getElementById('panel');
+  p.innerHTML=`<div class="spin"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;${UI[lang].gen}</div>`;
+  setTimeout(renderPanel,650);
+}
+function renderPanel(){
+  const s=SC[scenario],u=UI[lang],p=document.getElementById('panel');
+  const reqBox=`<div class="req"><b>${u.req}:</b> ${s.req[lang]}</div>`;
+  if(tab=="resp"){
+    let body=reqBox;
+    if(s.refuse) body+=`<div class="refuse">${s.refuse[lang]}</div>`;
+    body+=`<pre class="code">${s.code[lang]}</pre>`;
+    p.innerHTML=`<div class="fade">${body}</div>`;
+  }else if(tab=="sello"){
+    if(!s.sello){p.innerHTML=`<div class="fade">${reqBox}<p class="muted">${u.selloNA}</p></div>`;return;}
+    let rows=u.selloRows.map(r=>`<tr><td>${r[0]}</td><td class="num muted">${r[1]}</td><td class="num win">${r[2]}</td></tr>`).join("");
+    p.innerHTML=`<div class="fade">${reqBox}<table><thead><tr><th>${u.selloHead[0]}</th><th class="num">${u.selloHead[1]}</th><th class="num">${u.selloHead[2]}</th></tr></thead><tbody>${rows}</tbody></table><p class="muted" style="margin-top:12px;font-size:13px">${u.selloNote}</p></div>`;
+  }else{
+    const items=s.audit[lang].map(a=>`<li><span class="st ${a[0]}">${a[0]=='block'?'⛔':a[0]=='warn'?'!':'✓'}</span><div><b>${a[1]}</b><br><small>${a[2]}</small></div></li>`).join("");
+    const v=s.verdict=="ok"?`<div class="verdict ok"><span class="st ok">✓</span>${u.verdictOk}</div>`:`<div class="verdict block"><span class="st block">⛔</span>${u.verdictBlock}</div>`;
+    p.innerHTML=`<div class="fade">${reqBox}<ul class="audit">${items}</ul>${v}</div>`;
+  }
+}
+function renderAll(){renderUI();renderChips();renderPanel();}
+renderAll();
+</script>
+</body>
+</html>

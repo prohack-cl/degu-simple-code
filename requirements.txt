@@ -1,0 +1,15 @@
+# --- Using Degú Simple Code (the reviewer + the simplicity metric) ---
+radon>=6.0          # cyclomatic complexity / SLOC for the simplicity metric
+semgrep>=1.0        # optional second layer of static analysis (hard rules run without it)
+
+# The agent (agente.py) and the validator (validador.py) need nothing else:
+# they use only the Python standard library + the two packages above.
+
+# --- Building the dataset / fine-tuning (optional, needs a GPU) ---
+# Uncomment if you want to regenerate the dataset or retrain.
+# anthropic>=0.40    # distillation: Opus as teacher and judge (needs ANTHROPIC_API_KEY)
+# unsloth            # QLoRA fine-tuning
+# torch              # match your CUDA (e.g. cu128 for RTX 50xx / Blackwell)
+# transformers
+# peft
+# datasets
